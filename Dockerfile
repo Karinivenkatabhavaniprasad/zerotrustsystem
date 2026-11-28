@@ -24,4 +24,4 @@ COPY --from=frontend-build /frontend/dist ./frontend/dist
 
 ENV PYTHONPATH=/app/backend
 
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port  --app-dir /app/backend"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --app-dir /app/backend"]
